@@ -28,6 +28,29 @@
 
 三种方式：在「工具」页扫描端口范围自动发现本机 MCP 服务器；直接粘贴端点 URL（Streamable HTTP）；或粘贴标准 `mcpServers` JSON 配置（stdio，兼容 Cursor / Claude Desktop 格式）。接入后其工具自动并入注册中心。反过来，触手怪自身也是 MCP 服务器，Claude Desktop 等客户端连 `POST http://主机:端口/mcp` 即可调用全部启用工具。
 
+想找现成的 MCP 服务器，可看同作者的 [TentacleTool](https://github.com/yxpil/TentacleTool)（13 个零依赖 MCP 服务器，扫描端口即可接入）与 [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)。
+
+## 怎么下载、安装扩展插件？
+
+触手怪的扩展分三层，**都不需要联网安装包**：本地插件是本地文件，MCP 扩展是连现成服务器，WorkWith 是托管你自己的程序。
+
+**本地插件**的「安装」就是放文件：
+
+1. 拿到插件包（作者仓库 / Releases / 压缩包，或自己写）
+2. 解压到**插件目录**：Windows 为 `%APPDATA%\com.bit.hub\toolhomes\plugins\`，macOS 为 `~/Library/Application Support/com.bit.hub/toolhomes/plugins/`（「工具」页 →「本地插件」区块**直接显示该路径**，点一下复制）
+3. 层级必须是 `plugins/<插件名>/plugin.json`（**别多套一层**）
+4. 回「工具」页点「**重扫插件**」→ 工具立刻可用
+
+每个插件有独立启停开关，重扫不会丢掉你的选择；扫描失败的插件会**被跳过并列出错误原因**。完整的 `plugin.json` 字段表与示例见 [[扩展与插件]]。
+
+## WorkWith 是什么？怎么用？
+
+WorkWith 是「**服务**」页的本地服务托管功能：用本机已探测的运行环境托管常驻程序（`server.js`、`xxx.jar`，或自定义可执行文件）。
+
+**你只需要在「服务」页新建条目、填程序路径、保存** —— 之后它会自动拉起程序、实时捕获日志、**自动探测端口就绪并扫描接入为 MCP 服务器**，该服务上的工具随即可用；停止或崩溃时自动禁用该 MCP 并同步移除工具，不留死工具。也可以勾选「会话联动」，让新会话首回合自动拉起。
+
+字段说明与排错见 [[扩展与插件]]。
+
 ## 如何参与贡献？真的永久免费吗？
 
 是。项目以 Apache-2.0 开源，所有功能无内购、无订阅、无功能锁，个人与商业使用均免费，可随时自行编译。欢迎提交 Issue 与 PR；本地开发、测试与发版流程见 [[开发与构建]]。
